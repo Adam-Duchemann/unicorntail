@@ -1,0 +1,8 @@
+{"index": 0, "model": "sol", "answer": "[0,0,8,8,4,5,11,11]", "usage": {"input_tokens": 30550, "cached_input_tokens": 29184, "cache_write_input_tokens": 0, "output_tokens": 21, "reasoning_output_tokens": 0}}
+{"index": 0, "model": "astra", "answer": "[0,4,0,3,5,9,9,12]", "usage": {"input_tokens": 26724, "cached_input_tokens": 25472, "cache_write_input_tokens": 0, "output_tokens": 241, "reasoning_output_tokens": 218}}
+{"index": 1, "model": "sol", "answer": "[0,2,5,0,6,11,8,12,14,15]", "usage": {"input_tokens": 30564, "cached_input_tokens": 29184, "cache_write_input_tokens": 0, "output_tokens": 239, "reasoning_output_tokens": 212}}
+{"index": 1, "model": "astra", "answer": "[4,0,0,3,6,11,8,12,14,15]", "usage": {"input_tokens": 26740, "cached_input_tokens": 25472, "cache_write_input_tokens": 0, "output_tokens": 116, "reasoning_output_tokens": 89}}
+{"index": 2, "model": "sol", "answer": "[0,8,0,4,3,6,15,8,14,18,19]", "usage": {"input_tokens": 30575, "cached_input_tokens": 29184, "cache_write_input_tokens": 0, "output_tokens": 319, "reasoning_output_tokens": 290}}
+{"index": 2, "model": "astra", "answer": "[0,8,0,4,3,6,15,13,8,18,19]", "usage": {"input_tokens": 26747, "cached_input_tokens": 25472, "cache_write_input_tokens": 0, "output_tokens": 208, "reasoning_output_tokens": 179}}
+{"index": 3, "model": "sol", "answer": "[0,0,4,9,6,6,10,11,14,16,16,18]", "usage": {"input_tokens": 30584, "cached_input_tokens": 29184, "cache_write_input_tokens": 0, "output_tokens": 29, "reasoning_output_tokens": 0}}
+{"index": 3, "model": "astra", "answer": "[0,8,5,0,6,17,10,12,8,16,21,11]", "usage": {"input_tokens": 26758, "cached_input_tokens": 25472, "cache_write_input_tokens": 0, "output_tokens": 176, "reasoning_output_tokens": 145}}

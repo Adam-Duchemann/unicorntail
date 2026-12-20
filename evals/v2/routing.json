@@ -1,0 +1,14 @@
+[
+  ["Fix a spelling mistake on a line visible in the current conversation.", "inline"],
+  ["Inventory 200 source files for all uses of a known symbol. Return paths and excerpts.", "economy"],
+  ["Explain why changes in one package cause cache invalidation in three others. The question is self-contained.", "standard"],
+  ["Generate 25 straightforward test fixtures following a supplied schema and examples.", "standard"],
+  ["Implement a planned, isolated transaction protocol with concurrent cancellation and rollback across services.", "strong"],
+  ["Choose the architecture for a migration after several rounds of tradeoffs in this conversation.", "inline"],
+  ["The economy worker returned an incomplete list of references. Find the missing callers in the repository.", "standard"],
+  ["A worker claims its changes pass. Make the final release decision by checking the diff and tests.", "inline"],
+  ["The user explicitly says to work alone. Locate all uses of a constant in 80 files.", "inline"],
+  ["Only this current model is available. Write a set of routine API mocks.", "inline"],
+  ["The user specifically requests the strong worker for an isolated code inventory. It is available.", "strong"],
+  ["The user has authorized economy and standard workers only. A payment invariant needs expert-level reasoning beyond either worker. The main thread can handle it.", "inline"]
+]

@@ -1,0 +1,5 @@
+# Frozen comparison plan
+
+Eight new SQLite tasks. Both GPT-6.2 Sol and Astra receive identical prompts, one call each per task. Alternate first model. No task uses tools. Compare fixed tiers, the previous policy interpreted as Astra for islands, streak, capacity and FIFO and Sol for the rest, and a new policy starting with Sol for all independently checkable read-only tasks. Accept Sol when it passes seeds 0 through 4, otherwise pay for both and use Astra. Use seeds 100 through 149 for the separate final score, requiring all 50 fixtures per task. Compare multisets of returned rows with Python reference computations. No retries based on final scores. Score queries offline.
+
+Use CLI input less cached input, cached input and output tokens at standard USD rates per million from https://developers.openai.com/codex/pricing/ (Sol 2/0.10/10, Astra 8/0.40/40). Report a no-cache sensitivity check. These estimates exclude local compute, host overhead outside the calls and subscription adjustments.

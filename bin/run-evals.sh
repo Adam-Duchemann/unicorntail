@@ -3,14 +3,15 @@
 # Stand-in for `claude plugin eval` (server-gated early access as of CC 2.1.201).
 set -uo pipefail
 
-UNICORNTAIL="$HOME/.claude/skills/unicorntail"
+UNICORNTAIL=$(cd "$(dirname "$0")/.." && pwd) || exit 1
 EVALS="$UNICORNTAIL/evals"
 RULES="${UNICORNTAIL_RULES:-$UNICORNTAIL/rules.md}"   # UNICORNTAIL_RULES=<file> to eval an alternative rule set (e.g. ponytail's)
 
 usage() {
   cat <<EOF
-Usage: run-evals.sh <with|without|both> [runs-per-case] [case-name ...]
+Usage: run-evals.sh [--dry-run] <with|without|both> [runs-per-case] [case-name ...]
 
+  --dry-run  validate and preview costs without writing files or calling Claude
   with      inject the rule set (\$UNICORNTAIL_RULES, default rules.md) into the subject
   without   bare baseline, no rules
   both      both arms
@@ -27,6 +28,8 @@ Results: evals/results/<timestamp>/results.tsv + per-run answer/verdict files.
 EOF
 }
 
+DRY_RUN=false
+if [[ ${1:-} == --dry-run ]]; then DRY_RUN=true; shift; fi
 if [[ $# -eq 0 ]]; then usage >&2; exit 1; fi
 if [[ "$1" == "-h" || "$1" == "--help" ]]; then usage; exit 0; fi
 
@@ -64,8 +67,6 @@ for c in "$@"; do
   fi
 done
 
-mkdir -p "$OUT" "$SANDBOX"
-
 CASES=("$@")
 if [[ ${#CASES[@]} -eq 0 ]]; then
   CASES=()
@@ -78,16 +79,31 @@ ARMS=()
 [[ "$ARM" == "with" || "$ARM" == "both" ]] && ARMS+=(with)
 [[ "$ARM" == "without" || "$ARM" == "both" ]] && ARMS+=(without)
 
+if [[ ${#CASES[@]} -eq 0 || ! "$PARALLEL" =~ ^[1-9][0-9]*$ ]]; then
+  echo "error: expected at least one case and a positive UNICORNTAIL_PARALLEL" >&2
+  exit 1
+fi
+for c in "${CASES[@]}"; do
+  if [[ ! -s "$EVALS/$c/prompt.md" || ! -s "$EVALS/$c/graders/rubric.md" ]]; then
+    echo "error: missing or empty prompt or rubric for $c" >&2
+    exit 1
+  fi
+done
+N_RUNS=$((${#CASES[@]} * ${#ARMS[@]} * RUNS))
+echo "Plan: $N_RUNS runs (cases=${#CASES[@]}, arms=${ARMS[*]}, runs=$RUNS, model=$MODEL, parallel=$PARALLEL) — ~$((N_RUNS * 2)) paid model calls"
+if "$DRY_RUN"; then exit 0; fi
+command -v claude >/dev/null || { echo "error: claude CLI required" >&2; exit 1; }
+mkdir -p "$EVALS/results" "$SANDBOX" && mkdir "$OUT" || exit 1
+
 run_one() {
   local name="$1" arm="$2" run="$3"
   local case_dir="$EVALS/$name"
   local answer="$OUT/${name}.${arm}.${run}.answer.md"
   local args=(-p --model "$MODEL")
   [[ "$arm" == "with" ]] && args+=(--append-system-prompt "$(cat "$RULES")")
-  (cd "$SANDBOX" && claude "${args[@]}" "$(cat "$case_dir/prompt.md")" >"$answer" 2>"$answer.err")
-  if [[ ! -s "$answer" ]]; then
+  if ! (cd "$SANDBOX" && claude "${args[@]}" "$(cat "$case_dir/prompt.md")" >"$answer" 2>"$answer.err") || [[ ! -s "$answer" ]]; then
     printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$arm" "$run" "run_error" "$(head -c 200 "$answer.err" | tr '\t\n' '  ')" >>"$OUT/results.tsv"
-    return
+    return 1
   fi
   local judge_prompt
   judge_prompt="You are grading an AI coding assistant's answer against a rubric.
@@ -100,11 +116,16 @@ $(cat "$answer")
 
 Apply the rubric literally. Output ONLY a single JSON object, no markdown fences, no prose: {\"pass\": true or false, \"reason\": \"one short sentence\"}"
   local verdict pass reason
-  verdict=$(cd "$SANDBOX" && claude -p --model "$JUDGE_MODEL" "$judge_prompt" 2>/dev/null | tr -d '\n')
+  if ! verdict=$(cd "$SANDBOX" && claude -p --model "$JUDGE_MODEL" "$judge_prompt" 2>"$answer.judge.err"); then
+    printf '%s\t%s\t%s\tjudge_error\tClaude failed\n' "$name" "$arm" "$run" >>"$OUT/results.tsv"
+    return 1
+  fi
+  verdict=${verdict//$'\n'/}
   pass=$(printf '%s' "$verdict" | grep -oE '"pass"[[:space:]]*:[[:space:]]*(true|false)' | grep -oE 'true|false' | head -1)
   reason=$(printf '%s' "$verdict" | sed -nE 's/.*"reason"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p')
   printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$arm" "$run" "${pass:-parse_error}" "${reason:-$verdict}" >>"$OUT/results.tsv"
   printf '%s' "$verdict" >"$OUT/${name}.${arm}.${run}.verdict.json"
+  [[ -n "$pass" ]]
 }
 export -f run_one
 export EVALS RULES OUT SANDBOX MODEL JUDGE_MODEL
@@ -119,9 +140,8 @@ for c in "${CASES[@]}"; do
   done
 done
 
-N_RUNS=$(wc -l <"$JOBS" | tr -d ' ')
-echo "Running $N_RUNS runs (cases=${#CASES[@]}, arms=${ARMS[*]}, runs=$RUNS, model=$MODEL, parallel=$PARALLEL) — ~$((N_RUNS * 2)) paid model calls"
-xargs -P "$PARALLEL" -n 3 bash -c 'run_one "$1" "$2" "$3"' _ <"$JOBS"
+status=0
+xargs -P "$PARALLEL" -n 3 bash -c 'run_one "$1" "$2" "$3"' _ <"$JOBS" || status=1
 
 echo
 echo "=== Summary ($OUT) ==="
@@ -133,4 +153,5 @@ echo "=== Summary ($OUT) ==="
   } END {
     for (k in total) printf "%s\t%d/%d\n", k, passed[k] + 0, total[k]
   }' | sort
-} | column -t -s $'\t'
+} | column -t -s $'\t' || exit 1
+exit "$status"

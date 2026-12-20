@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "unicorntail",
-  "version": "0.1.0",
-  "description": "TODO: describe what this plugin provides",
+  "version": "2.0.0",
+  "description": "Make small, complete code changes and route authorized work by cost, risk and independent checks.",
   "author": {
     "name": "Adam Duchemann",
     "email": "adam@tec.tech"

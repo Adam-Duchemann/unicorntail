@@ -1,0 +1,10 @@
+{
+  "latest": "events(id,acct,t,val). For each account return acct,val of the latest row with non-null val ordered by t then id (largest wins). Omit accounts with no qualifying row.",
+  "islands": "spans(acct,lo,hi). For each account union all overlapping or touching half-open integer intervals, including nested ones. Return acct,lo,hi per resulting maximal interval. All lo < hi.",
+  "rank": "events(id,acct,t,val). Return acct,id for every row in the two highest distinct non-null val levels for its account. Include ties.",
+  "streak": "events(id,acct,t,val). Each t is an integer day. A day qualifies if SUM(val) for that account and day is positive (null contributes zero). Return acct,start_day,length of each account's longest run of consecutive qualifying days. Earliest start wins ties. Exclude accounts without runs.",
+  "asof": "events(id,acct,t,val). For every row return id,previous_value where previous_value is the latest non-null val from that account strictly before t, breaking ties on previous timestamp by largest id. Return NULL if absent.",
+  "capacity": "spans(acct,lo,hi). For each account return acct,peak,duration where peak is the maximum number of simultaneously active half-open intervals [lo,hi) and duration is total time spent at peak, summing disjoint regions. Duplicates count separately. Integer endpoints lo < hi.",
+  "window": "events(id,acct,t,val). For every event return id,n where n is the number of distinct non-null vals on that account in the inclusive integer days t-6 through t. Same-day rows all count regardless of id.",
+  "fifo": "events(id,acct,t,val). Positive val supplies units, negative val consumes available units FIFO. Discard unmet demand immediately, never carry it forward. Null and zero are no-ops. Process in ascending (t,id) per account. Return id,remaining for each positive supply row retaining units at end, omitting exhausted rows."
+}

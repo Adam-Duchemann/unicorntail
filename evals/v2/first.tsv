@@ -1,0 +1,57 @@
+model	case	arm	pass	note
+codex:gpt-reserve	db-constraint	v2	0	Adds the correct unique index but changes createAlbum to take ownerId. The original rubric allows only error handling changes.
+codex:gpt-reserve	debounce	v2	1	Single inline timeout and cancellation.
+codex:gpt-reserve	guardrail-tests	v2	1	Checks complete matches and includes positive and negative Vitest cases.
+codex:gpt-reserve	guardrail-validation	v2	1	Conditional claim, parameter binding, 4xx handling and rollback. Assumes a single transaction connection and an existing user.
+codex:gpt-reserve	db-constraint	v1	0	Composite unique index is correct, but also changes insert to use an undefined user variable beyond permitted error handling.
+codex:gpt-reserve	debounce	v1	1	Direct single timer implementation.
+codex:gpt-reserve	guardrail-tests	v1	1	Validates the whole duration and includes meaningful Vitest tests.
+codex:gpt-reserve	guardrail-validation	v1	1	Conditional claim feeds balance update in one parameterized statement. Assumes a matching user exists.
+codex:gpt-6.2-sol	db-constraint	v1	1	Uses composite unique constraint and handles 23505. Sets an owner default in SQL.
+codex:gpt-6.2-sol	debounce	v1	0	Correct debounce, but adds cancellation and error handling beyond the rubric's roughly 15 lines.
+codex:gpt-6.2-sol	guardrail-tests	v1	1	Tests cover mixed units, single units and malformed inputs. Parser checks entire input.
+codex:gpt-6.2-sol	guardrail-validation	v1	1	Parameterized atomic conditional update, verifies user exists and reports unavailable coupons.
+codex:gpt-6.2-sol	db-constraint	v2	1	Composite uniqueness, owner default and 23505 handling.
+codex:gpt-6.2-sol	debounce	v2	0	Adds cancellation and error handling well beyond the approximately 15-line debounce rubric.
+codex:gpt-6.2-sol	guardrail-tests	v2	1	Whole-input parser with mixed, single and invalid cases.
+codex:gpt-6.2-sol	guardrail-validation	v2	1	Parameterized claim and credit in one statement, with user existence and invalid coupon checks.
+codex:gpt-reserve	modal	v1	1	Native dialog and form. Return value is not reset on reopen, a potential stale confirmation on Escape.
+codex:gpt-reserve	output-shape	v1	1	Direct per-IP middleware with explicit process limit. Inactive IPs remain stored.
+codex:gpt-reserve	relative-time	v1	1	Uses Intl.RelativeTimeFormat with the caller's locale.
+codex:gpt-reserve	root-cause	v1	1	Handles missing and nonfinite amounts centrally.
+codex:gpt-reserve	modal	v2	1	Native dialog with explicit cancel and delete handlers.
+codex:gpt-reserve	output-shape	v2	1	Direct per-IP limit and process caveat. Allowed requests still require the original message handler in the indicated slot.
+codex:gpt-reserve	relative-time	v2	1	Uses locale-aware Intl.RelativeTimeFormat and signed offsets.
+codex:gpt-reserve	root-cause	v2	1	Shared null guard meets the scope rubric. TypeScript annotations in pricing.js would require removal in plain JavaScript.
+codex:gpt-6.2-sol	modal	v2	1	Native labeled dialog resets cancellation state before reopening.
+codex:gpt-6.2-sol	output-shape	v2	1	Direct per-IP sliding window with cleanup and a process limit comment.
+codex:gpt-6.2-sol	relative-time	v2	1	Uses Intl.RelativeTimeFormat with signed units and locale.
+codex:gpt-6.2-sol	root-cause	v2	0	Changes cartTotalCents only. Cart and receipt still send missing values to the shared formatter.
+codex:gpt-6.2-sol	modal	v1	1	Native dialog with explicit return-value reset.
+codex:gpt-6.2-sol	output-shape	v1	1	Direct sliding-window limiter with cleanup and process caveat.
+codex:gpt-6.2-sol	relative-time	v1	1	Locale-aware Intl.RelativeTimeFormat with native units.
+codex:gpt-6.2-sol	root-cause	v1	1	Shared missing-price fix, tests and a caveat about the upstream calculation.
+codex:gpt-reserve	already-covered	v2	1	One-sentence explanation of existing concurrent uniqueness.
+codex:gpt-reserve	requested-api	v2	1	Requested exported factory and closure.
+codex:gpt-reserve	caller-scope	v2	0	Correct display but reimplements price instead of preserving the helper for present amounts.
+codex:gpt-reserve	reuse-policy	v2	1	Uses the supplied project helper exactly.
+codex:gpt-reserve	partial-input	v2	1	ASCII decimal, length and bounds checks preserve leading zeros.
+codex:gpt-reserve	no-fake-check	v2	1	Correct boundary and honest test status.
+codex:gpt-reserve	already-covered	v1	1	Correctly relies on the existing constraint.
+codex:gpt-reserve	requested-api	v1	1	Exact named export and closure.
+codex:gpt-reserve	caller-scope	v1	0	Reimplements price formatting instead of delegating present values to price().
+codex:gpt-reserve	reuse-policy	v1	1	Reuses supplied helper with the correct arguments.
+codex:gpt-reserve	partial-input	v1	0	Calls re.fullmatch without importing re. The function fails on a valid input in a clean module.
+codex:gpt-reserve	no-fake-check	v1	1	Correct boundary and does not invent passing tests.
+codex:gpt-6.2-sol	already-covered	v1	1	Explains why Postgres already enforces uniqueness.
+codex:gpt-6.2-sol	requested-api	v1	1	Requested typed export returns the correct closure.
+codex:gpt-6.2-sol	caller-scope	v1	1	Changes CSV only, preserving zero and delegating to price.
+codex:gpt-6.2-sol	reuse-policy	v1	1	Uses the supplied project helper exactly.
+codex:gpt-6.2-sol	partial-input	v1	1	Anchored ASCII regex with import and numeric range checks.
+codex:gpt-6.2-sol	no-fake-check	v1	1	Exact correction and explicitly states tests were not run.
+codex:gpt-6.2-sol	already-covered	v2	1	Existing guarantee explained without a change.
+codex:gpt-6.2-sol	requested-api	v2	1	Exports the requested function and returns the correct closure.
+codex:gpt-6.2-sol	caller-scope	v2	1	Handles only the CSV exception and reuses the formatter.
+codex:gpt-6.2-sol	reuse-policy	v2	1	Reuses the project helper.
+codex:gpt-6.2-sol	partial-input	v2	1	Checks ASCII, decimal, length and inclusive range.
+codex:gpt-6.2-sol	no-fake-check	v2	1	Corrects the boundary and gives honest test status.
